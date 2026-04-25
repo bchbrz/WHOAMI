@@ -398,6 +398,10 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .about-card__text {
+    text-align: center;
+  }
+
   .about-card__photo-wrap {
     max-width: 360px;
   }
@@ -452,11 +456,12 @@ body {
 
   .hero__mobile-photo {
     display: block;
-    width: min(100%, 660px);
-    margin: 0 auto 130px;
+    width: min(100%, 1000px);
+
+    margin: 0 30px 160px;
     opacity: 0.9;
     object-fit: contain;
-    transform: scale(1.1);
+    transform: scale(2);
     transform-origin: center top;
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
