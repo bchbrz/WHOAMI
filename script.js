@@ -40,9 +40,12 @@ sections.forEach((section) => activeObserver.observe(section));
 
 const workCards = document.querySelectorAll("#work .work-card");
 let expandedCard = null;
+const canExpandWorkCards = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches;
 
 workCards.forEach((card) => {
   card.addEventListener("click", (event) => {
+    if (!canExpandWorkCards()) return;
     event.stopPropagation();
 
     const isCurrentExpanded = card.classList.contains("is-expanded");
@@ -53,6 +56,12 @@ workCards.forEach((card) => {
     card.classList.toggle("is-expanded", !isCurrentExpanded);
     expandedCard = isCurrentExpanded ? null : card;
   });
+});
+
+window.addEventListener("resize", () => {
+  if (canExpandWorkCards() || !expandedCard) return;
+  expandedCard.classList.remove("is-expanded");
+  expandedCard = null;
 });
 
 document.addEventListener("click", () => {

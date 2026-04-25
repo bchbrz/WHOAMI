@@ -92,6 +92,11 @@ body {
   overflow-x: clip;
 }
 
+.hero > * {
+  max-inline-size: 100%;
+  min-width: 0;
+}
+
 .hero::before {
   content: "";
   position: absolute;
@@ -133,6 +138,8 @@ body {
   font-size: clamp(2rem, 6.2vw, 4.8rem);
   line-height: 1.12;
   font-weight: 600;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .hero__subtitle {
@@ -445,14 +452,23 @@ body {
 
   .hero__mobile-photo {
     display: block;
-    width: min(100vw, 660px);
+    width: min(100%, 660px);
     margin: 0 auto 130px;
     opacity: 0.9;
     object-fit: contain;
-    transform: scale(1.5);
+    transform: scale(1.1);
     transform-origin: center top;
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  .work-card,
+  .work-card:hover,
+  .work-card.is-expanded,
+  .work-card.is-expanded:hover {
+    transform: none;
+    box-shadow: none;
+    cursor: default;
   }
 }
 
